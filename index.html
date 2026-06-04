@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Libro Negro del B2 Cambridge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Libro B2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#020617; --card:#111827; --card2:#0f172a; --line:#334155; --text:#e5e7eb; --muted:#9ca3af;
+  --accent:#38bdf8; --good:#22c55e; --warn:#f59e0b; --danger:#ef4444; --purple:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(135deg,#020617,#111827);color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
+header{padding:24px 18px;text-align:center;border-bottom:1px solid var(--line);background:rgba(15,23,42,.94);position:sticky;top:0;backdrop-filter:blur(10px);z-index:20}
+h1{margin:0 0 6px;font-size:1.65rem}.subtitle{margin:0;color:var(--muted);font-size:.95rem}
+main{max-width:1180px;margin:22px auto;padding:0 16px 44px}
+.panel,.chapter,.practice{background:rgba(17,24,39,.94);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+button{border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;background:var(--accent);color:#00111a}
+button.secondary{background:#334155;color:var(--text)}button.good{background:var(--good);color:#052e16}button.warn{background:var(--warn);color:#331b00}button.danger{background:var(--danger);color:white}
+input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#020617;color:var(--text);font-size:16px}
+label{display:block;margin-bottom:5px;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}.stat strong{display:block;font-size:1.25rem;color:var(--accent)}
+.progress{height:14px;background:#020617;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--good));transition:.25s}
+.chapter h2{margin:0;color:var(--accent)}.chapter-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}.chapter-desc{color:var(--muted);margin:6px 0 12px}
+.entry{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1.15fr .9fr 1.8fr .9fr .8fr auto;gap:10px;align-items:start}
+.expr{font-weight:900}.muted{color:var(--muted)}.tag{display:inline-block;padding:4px 8px;border-radius:999px;background:#020617;border:1px solid var(--line);font-size:.78rem;margin:2px}
+.done{color:var(--good);font-weight:800}.pending{color:var(--warn);font-weight:800}
+.file-input{display:none}.small{font-size:.86rem;color:var(--muted)}
+.notice{border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:12px;border-radius:14px;color:#dbeafe}
+.practice-card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.big-expression{font-size:1.35rem;font-weight:900;color:var(--accent)}
+.answer{margin-top:10px;padding:10px;border-radius:10px;background:#020617;border:1px solid var(--line)}
+.hidden{display:none}
+.install-box{border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.08);padding:12px;border-radius:14px;margin-top:12px;color:#dcfce7;text-align:left}
+@media(max-width:900px){
+  .entry{grid-template-columns:1fr}
+  .controls{justify-content:flex-start}
+  header{text-align:left}
+  h1{font-size:1.35rem}
+  button{width:100%;text-align:center}
+  .controls.inline button{width:auto}
+}
+@media print{header{position:static}.controls,.panel:first-of-type button{display:none}body{background:white;color:black}.panel,.chapter{background:white;color:black;break-inside:avoid}.muted,.subtitle{color:#444}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Libro Negro del B2 Cambridge</h1>
+  <p class="subtitle" id="subtitle">Base viva para preparar el B2 First</p>
+  <div class="controls">
+    <button onclick="document.getElementById('jsonLoader').click()">📥 Cargar JSON</button>
+    <input class="file-input" type="file" id="jsonLoader" accept=".json,application/json" onchange="loadJSONFile(event)">
+    <button class="good" onclick="downloadJSON()">📤 Exportar JSON</button>
+    <button class="secondary" onclick="downloadMarkdown()">📝 Exportar Markdown</button>
+    <button class="warn" onclick="startPractice()">🎯 Modo práctica</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="notice">
+      <strong>PWA para iPhone:</strong> abre este archivo desde Safari o desde un servidor local/hosting, pulsa Compartir y luego <strong>Añadir a pantalla de inicio</strong>.
+    </div>
+    <div class="install-box" id="installBox">
+      En iPhone, Safari no muestra botón de instalación automático. Usa <strong>Compartir → Añadir a pantalla de inicio</strong>. Funcionará como una app y guardará tus avances en el navegador.
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Total entradas</span><strong id="statTotal">0</strong></div>
+      <div class="stat"><span>Dominadas</span><strong id="statDone">0</strong></div>
+      <div class="stat"><span>Pendientes</span><strong id="statPending">0</strong></div>
+      <div class="stat"><span>Progreso</span><strong id="statProgress">0%</strong></div>
+    </div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <div class="controls">
+      <button class="secondary" onclick="window.print()">🖨️ Imprimir/PDF</button>
+      <button class="danger" onclick="resetData()">Restaurar base</button>
+    </div>
+  </section>
+
+  <section class="practice hidden" id="practiceBox">
+    <h2>Modo práctica</h2>
+    <p class="small">Intenta recordar la traducción o completar la expresión antes de mostrar la respuesta.</p>
+    <div class="practice-card">
+      <div class="big-expression" id="practiceExpression"></div>
+      <div class="muted" id="practiceChapter"></div>
+      <div class="answer hidden" id="practiceAnswer"></div>
+      <div class="controls inline" style="justify-content:flex-start">
+        <button onclick="showPracticeAnswer()">Mostrar respuesta</button>
+        <button class="good" onclick="markPracticeDone()">La domino</button>
+        <button class="secondary" onclick="nextPractice()">Siguiente</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Añadir nueva entrada</h2>
+    <div class="grid">
+      <div><label>Capítulo</label><input id="capitulo" placeholder="Ej: DO, HAVE, Speaking Part 2"></div>
+      <div><label>Tipo</label><input id="tipo" placeholder="Ej: collocation, speaking, writing"></div>
+      <div><label>Categoría</label><input id="categoria" placeholder="Ej: Use of English Part 1"></div>
+      <div><label>Prioridad</label><select id="prioridad"><option>alta</option><option>media</option><option>baja</option></select></div>
+      <div><label>Expresión</label><input id="expresion" placeholder="Ej: do research"></div>
+      <div><label>Traducción</label><input id="traduccion" placeholder="Ej: investigar"></div>
+      <div><label>Parte del examen</label><input id="parte" value="Reading & Use of English Part 1"></div>
+      <div><label>Nivel</label><input id="nivel" value="B2"></div>
+    </div>
+    <p><label>Ejemplo</label><textarea id="ejemplo" rows="2" placeholder="Ej: Scientists are doing research into climate change."></textarea></p>
+    <p><label>Notas</label><textarea id="notas" rows="2" placeholder="Trampas, preposición frecuente, errores típicos..."></textarea></p>
+    <button onclick="addEntry()">Añadir al libro</button>
+  </section>
+
+  <section class="panel">
+    <h2>Buscar y filtrar</h2>
+    <div class="grid">
+      <div><label>Buscar</label><input id="search" placeholder="Buscar expresión, traducción, ejemplo..." oninput="render()"></div>
+      <div><label>Tipo</label><select id="filterType" onchange="render()"><option value="">Todos</option></select></div>
+      <div><label>Prioridad</label><select id="filterPriority" onchange="render()"><option value="">Todas</option><option>alta</option><option>media</option><option>baja</option></select></div>
+      <div><label>Estado</label><select id="filterStatus" onchange="render()"><option value="">Todos</option><option value="done">Dominadas</option><option value="pending">Pendientes</option></select></div>
+    </div>
+  </section>
+
+  <section id="book"></section>
+</main>
+
+<script>
+const initialData = {"schema_version": "1.0", "titulo": "Libro Negro del B2 Cambridge", "descripcion": "Base viva para preparar B2 First: collocations, phrasal verbs, open cloze, transformations, word formation, speaking y writing.", "ultima_actualizacion": "2026-06-04", "metadatos": {"examen": "Cambridge B2 First", "fecha_examen": "2026-07-04", "usuario": "David", "objetivo": "Aprobar B2 First"}, "capitulos": [{"id": "make", "nombre": "MAKE", "tipo": "collocation", "categoria": "Use of English Part 1", "prioridad": "alta", "descripcion": "Collocations frecuentes con MAKE.", "entradas": [{"id": "make-a-decision", "expresion": "make a decision", "traduccion": "tomar una decisión", "ejemplo": "She finally made a decision about the job.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "No se dice do a decision."}, {"id": "make-a-mistake", "expresion": "make a mistake", "traduccion": "cometer un error", "ejemplo": "I made a terrible mistake during the exam.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "make-progress", "expresion": "make progress", "traduccion": "progresar", "ejemplo": "You are making progress with your English.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Ojo: make progress, pero make a big difference."}, {"id": "make-an-effort", "expresion": "make an effort", "traduccion": "hacer un esfuerzo", "ejemplo": "You need to make an effort if you want to improve.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "make-a-difference", "expresion": "make a difference", "traduccion": "marcar una diferencia", "ejemplo": "The new system has made a big difference.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "make-friends", "expresion": "make friends", "traduccion": "hacer amigos", "ejemplo": "It can be difficult to make friends in a new city.", "parte_examen": ["Reading & Use of English Part 1", "Speaking"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "make-money", "expresion": "make money", "traduccion": "ganar dinero", "ejemplo": "He wants to make money during the summer.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "make-sure", "expresion": "make sure", "traduccion": "asegurarse", "ejemplo": "Make sure you lock the door.", "parte_examen": ["Reading & Use of English Part 1", "Writing"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}]}, {"id": "take", "nombre": "TAKE", "tipo": "collocation", "categoria": "Use of English Part 1", "prioridad": "alta", "descripcion": "Collocations frecuentes con TAKE.", "entradas": [{"id": "take-part-in", "expresion": "take part in", "traduccion": "participar en", "ejemplo": "She decided to take part in the competition.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Suele ir con in."}, {"id": "take-place", "expresion": "take place", "traduccion": "tener lugar", "ejemplo": "The meeting will take place tomorrow.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "take-advantage-of", "expresion": "take advantage of", "traduccion": "aprovechar", "ejemplo": "You should take advantage of this opportunity.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Suele ir con of."}, {"id": "take-responsibility-for", "expresion": "take responsibility for", "traduccion": "responsabilizarse de", "ejemplo": "Nobody wanted to take responsibility for the problem.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Suele ir con for."}, {"id": "take-care-of", "expresion": "take care of", "traduccion": "cuidar de", "ejemplo": "She takes care of her younger brother.", "parte_examen": ["Reading & Use of English Part 1", "Speaking"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": "Suele ir con of."}, {"id": "take-notes", "expresion": "take notes", "traduccion": "tomar apuntes", "ejemplo": "Students should take notes during the lecture.", "parte_examen": ["Reading & Use of English Part 1", "Listening"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "take-a-risk", "expresion": "take a risk", "traduccion": "asumir un riesgo", "ejemplo": "Starting a business means taking a risk.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": ""}]}, {"id": "do", "nombre": "DO", "tipo": "collocation", "categoria": "Use of English Part 1", "prioridad": "alta", "descripcion": "Collocations frecuentes con DO.", "entradas": [{"id": "do-research", "expresion": "do research", "traduccion": "investigar / hacer investigación", "ejemplo": "Scientists are doing research into climate change.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "do-homework", "expresion": "do homework", "traduccion": "hacer deberes", "ejemplo": "I need to do my homework before dinner.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B1/B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "do-business", "expresion": "do business", "traduccion": "hacer negocios", "ejemplo": "The company does business with several countries.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "do-your-best", "expresion": "do your best", "traduccion": "hacerlo lo mejor posible", "ejemplo": "Just do your best in the exam.", "parte_examen": ["Speaking", "Writing", "Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": ""}]}, {"id": "have", "nombre": "HAVE", "tipo": "collocation", "categoria": "Use of English Part 1", "prioridad": "alta", "descripcion": "Collocations frecuentes con HAVE.", "entradas": [{"id": "have-an-effect-on", "expresion": "have an effect on", "traduccion": "tener un efecto en", "ejemplo": "A lack of sleep can have an effect on concentration.", "parte_examen": ["Reading & Use of English Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Una de las que ya fallaste: se dice effect, no consequence."}, {"id": "have-difficulty-in", "expresion": "have difficulty in/with", "traduccion": "tener dificultad en/con", "ejemplo": "Many students have difficulty with phrasal verbs.", "parte_examen": ["Reading & Use of English Part 1", "Writing"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "have-a-chance", "expresion": "have a chance", "traduccion": "tener una oportunidad", "ejemplo": "You have a good chance of passing the exam.", "parte_examen": ["Speaking", "Writing"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "have-access-to", "expresion": "have access to", "traduccion": "tener acceso a", "ejemplo": "Students have access to online resources.", "parte_examen": ["Reading & Use of English Part 1", "Writing"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": "Suele ir con to."}]}, {"id": "open-cloze-prepositions", "nombre": "Open Cloze: preposiciones clave", "tipo": "open_cloze", "categoria": "Use of English Part 2", "prioridad": "alta", "descripcion": "Preposiciones y expresiones típicas para completar huecos sin opciones.", "entradas": [{"id": "thanks-to", "expresion": "thanks to", "traduccion": "gracias a", "ejemplo": "Travelling has become easier thanks to cheaper flights.", "parte_examen": ["Reading & Use of English Part 2"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "learn-about", "expresion": "learn about", "traduccion": "aprender sobre", "ejemplo": "Travelling helps people learn about other cultures.", "parte_examen": ["Reading & Use of English Part 2"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Una de las que fallaste."}, {"id": "far-from", "expresion": "far from", "traduccion": "lejos de", "ejemplo": "He was far from home.", "parte_examen": ["Reading & Use of English Part 2"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Una de las que fallaste."}, {"id": "more-than", "expresion": "more ... than", "traduccion": "más ... que", "ejemplo": "The experience was more valuable than money.", "parte_examen": ["Reading & Use of English Part 2"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Comparativo muy frecuente."}, {"id": "last-for-a-lifetime", "expresion": "last for a lifetime", "traduccion": "durar toda la vida", "ejemplo": "Some memories last for a lifetime.", "parte_examen": ["Reading & Use of English Part 2"], "nivel": "B2", "prioridad": "media", "dominado": false, "veces_vista": 0, "notas": "Una de las que fallaste."}]}, {"id": "speaking-useful-phrases", "nombre": "Speaking: frases útiles", "tipo": "speaking", "categoria": "Speaking", "prioridad": "alta", "descripcion": "Frases para sonar más B2 en Speaking.", "entradas": [{"id": "personally-i-think", "expresion": "Personally, I think...", "traduccion": "Personalmente, creo que...", "ejemplo": "Personally, I think technology makes our lives easier.", "parte_examen": ["Speaking Part 1", "Speaking Part 4"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Útil para dar opinión."}, {"id": "from-my-point-of-view", "expresion": "From my point of view...", "traduccion": "Desde mi punto de vista...", "ejemplo": "From my point of view, learning languages is essential.", "parte_examen": ["Speaking Part 4", "Writing"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "both-pictures-show", "expresion": "Both pictures show...", "traduccion": "Ambas imágenes muestran...", "ejemplo": "Both pictures show people doing outdoor activities.", "parte_examen": ["Speaking Part 2"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Inicio básico para comparar fotos."}, {"id": "whereas", "expresion": "whereas", "traduccion": "mientras que", "ejemplo": "In the first picture, the people are indoors, whereas in the second one they are outside.", "parte_examen": ["Speaking Part 2", "Writing"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Conector muy útil."}]}, {"id": "writing-connectors", "nombre": "Writing: conectores base", "tipo": "writing", "categoria": "Writing", "prioridad": "alta", "descripcion": "Conectores seguros para essay, email, article y review.", "entradas": [{"id": "nowadays", "expresion": "Nowadays, ...", "traduccion": "Hoy en día, ...", "ejemplo": "Nowadays, many people prefer studying online.", "parte_examen": ["Writing Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Buen inicio para essay."}, {"id": "on-the-one-hand", "expresion": "On the one hand, ...", "traduccion": "Por un lado, ...", "ejemplo": "On the one hand, technology saves time.", "parte_examen": ["Writing Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "on-the-other-hand", "expresion": "On the other hand, ...", "traduccion": "Por otro lado, ...", "ejemplo": "On the other hand, it can be distracting.", "parte_examen": ["Writing Part 1"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": ""}, {"id": "to-sum-up", "expresion": "To sum up, ...", "traduccion": "En resumen, ...", "ejemplo": "To sum up, I believe online learning has more advantages than disadvantages.", "parte_examen": ["Writing Part 1", "Speaking Part 4"], "nivel": "B2", "prioridad": "alta", "dominado": false, "veces_vista": 0, "notas": "Muy útil para cerrar."}]}]};
+const KEY = "libro_negro_b2_cambridge_pwa_data";
+let practiceList = [];
+let currentPractice = null;
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+}
+
+function slugify(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function getData(){try{return JSON.parse(localStorage.getItem(KEY)) || initialData}catch(e){return initialData}}
+function saveData(d){d.ultima_actualizacion = new Date().toISOString().slice(0,10); localStorage.setItem(KEY, JSON.stringify(d))}
+function normalizeBook(data){
+  if(!data || !Array.isArray(data.capitulos)) throw new Error("El JSON debe tener un array llamado capitulos.");
+  data.schema_version = data.schema_version || "1.0";
+  data.titulo = data.titulo || "Libro Negro del B2 Cambridge";
+  data.descripcion = data.descripcion || "";
+  data.ultima_actualizacion = data.ultima_actualizacion || new Date().toISOString().slice(0,10);
+  data.capitulos.forEach((cap, ci)=>{
+    cap.id = cap.id || slugify(cap.nombre || ("capitulo-"+ci));
+    cap.nombre = cap.nombre || cap.id;
+    cap.tipo = cap.tipo || cap.categoria || "general";
+    cap.categoria = cap.categoria || "General";
+    cap.prioridad = cap.prioridad || "media";
+    cap.descripcion = cap.descripcion || "";
+    cap.entradas = Array.isArray(cap.entradas) ? cap.entradas : [];
+    cap.entradas.forEach((e, ei)=>{
+      e.id = e.id || slugify((cap.nombre||"cap")+"-"+(e.expresion||"entrada")+"-"+ei);
+      e.expresion = e.expresion || "";
+      e.traduccion = e.traduccion || "";
+      e.ejemplo = e.ejemplo || "";
+      if(typeof e.parte_examen === "string") e.parte_examen = [e.parte_examen];
+      e.parte_examen = Array.isArray(e.parte_examen) ? e.parte_examen : [];
+      e.nivel = e.nivel || "B2";
+      e.prioridad = e.prioridad || cap.prioridad || "media";
+      e.dominado = !!e.dominado;
+      e.veces_vista = Number(e.veces_vista || 0);
+      e.notas = e.notas || "";
+    })
+  })
+  return data;
+}
+function allEntries(data=getData()){
+  const arr=[];
+  data.capitulos.forEach((cap,ci)=>cap.entradas.forEach((e,ei)=>arr.push({cap,ci,e,ei})));
+  return arr;
+}
+function renderHeader(data){
+  document.getElementById("title").textContent = data.titulo || "Libro Negro del B2 Cambridge";
+  document.getElementById("subtitle").textContent = data.descripcion || "";
+}
+function updateFilters(data){
+  const types=[...new Set(data.capitulos.map(c=>c.tipo).filter(Boolean))].sort();
+  const sel=document.getElementById("filterType");
+  const current=sel.value;
+  sel.innerHTML='<option value="">Todos</option>'+types.map(t=>`<option>${t}</option>`).join("");
+  sel.value=current;
+}
+function renderStats(data){
+  const entries=allEntries(data);
+  const total=entries.length;
+  const done=entries.filter(x=>x.e.dominado).length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById("statTotal").textContent=total;
+  document.getElementById("statDone").textContent=done;
+  document.getElementById("statPending").textContent=total-done;
+  document.getElementById("statProgress").textContent=pct+"%";
+  document.getElementById("progressBar").style.width=pct+"%";
+}
+function render(){
+  let data=normalizeBook(getData());
+  saveData(data);
+  renderHeader(data); updateFilters(data); renderStats(data);
+  const q=document.getElementById("search").value.toLowerCase().trim();
+  const ft=document.getElementById("filterType").value;
+  const fp=document.getElementById("filterPriority").value;
+  const fs=document.getElementById("filterStatus").value;
+  const book=document.getElementById("book");
+  book.innerHTML="";
+  data.capitulos.forEach((cap,ci)=>{
+    if(ft && cap.tipo!==ft) return;
+    let entries=cap.entradas.filter(e=>{
+      const text=(e.expresion+" "+e.traduccion+" "+e.ejemplo+" "+e.notas+" "+(e.parte_examen||[]).join(" ")).toLowerCase();
+      if(q && !text.includes(q)) return false;
+      if(fp && e.prioridad!==fp) return false;
+      if(fs==="done" && !e.dominado) return false;
+      if(fs==="pending" && e.dominado) return false;
+      return true;
+    });
+    if(!entries.length) return;
+    const section=document.createElement("section");
+    section.className="chapter";
+    section.innerHTML=`
+      <div class="chapter-head">
+        <div>
+          <h2>${cap.nombre}</h2>
+          <div class="chapter-desc">${cap.descripcion || ""}</div>
+          <span class="tag">${cap.tipo}</span> <span class="tag">${cap.categoria}</span> <span class="tag">prioridad ${cap.prioridad}</span>
+        </div>
+        <div class="small">${entries.filter(e=>e.dominado).length}/${entries.length} dominadas</div>
+      </div>
+    `;
+    entries.forEach(e=>{
+      const ei=cap.entradas.indexOf(e);
+      const div=document.createElement("div");
+      div.className="entry";
+      div.innerHTML=`
+        <div><div class="expr">${e.expresion}</div><div class="${e.dominado?'done':'pending'}">${e.dominado?'Dominada':'Pendiente'}</div></div>
+        <div>${e.traduccion}</div>
+        <div><div class="muted">${e.ejemplo}</div>${e.notas?`<div class="small">Nota: ${e.notas}</div>`:""}</div>
+        <div>${(e.parte_examen||[]).map(p=>`<span class="tag">${p}</span>`).join("")}</div>
+        <div><span class="tag">${e.prioridad}</span><div class="small">Vista: ${e.veces_vista}</div></div>
+        <div class="controls inline" style="margin:0;justify-content:flex-start">
+          <button class="${e.dominado?'secondary':'good'}" onclick="toggleDone(${ci},${ei})">${e.dominado?'Desmarcar':'Domino'}</button>
+          <button class="secondary" onclick="increaseSeen(${ci},${ei})">+Vista</button>
+          <button class="danger" onclick="deleteEntry(${ci},${ei})">Borrar</button>
+        </div>
+      `;
+      section.appendChild(div);
+    });
+    book.appendChild(section);
+  });
+}
+function loadJSONFile(event){
+  const file=event.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=normalizeBook(JSON.parse(e.target.result));
+      saveData(data);
+      alert("JSON cargado correctamente.");
+      render();
+    }catch(err){alert("Error al cargar JSON: "+err.message)}
+  };
+  reader.readAsText(file);
+  event.target.value="";
+}
+function downloadJSON(){
+  const data=normalizeBook(getData());
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="libro_negro_b2_cambridge_actualizado.json"; a.click();
+  URL.revokeObjectURL(url);
+}
+function downloadMarkdown(){
+  const data=normalizeBook(getData());
+  let md=`# ${data.titulo}\n\n${data.descripcion}\n\nÚltima actualización: ${data.ultima_actualizacion}\n\n`;
+  data.capitulos.forEach(cap=>{
+    md+=`## ${cap.nombre}\n\n${cap.descripcion||""}\n\n`;
+    md+=`| Estado | Expresión | Traducción | Ejemplo | Parte | Prioridad | Notas |\n|---|---|---|---|---|---|---|\n`;
+    cap.entradas.forEach(e=>{
+      md+=`| ${e.dominado?"✅":"⬜"} | ${e.expresion} | ${e.traduccion} | ${e.ejemplo} | ${(e.parte_examen||[]).join(", ")} | ${e.prioridad} | ${e.notas||""} |\n`;
+    });
+    md+="\n";
+  });
+  const blob=new Blob([md],{type:"text/markdown"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="libro_negro_b2_cambridge.md"; a.click();
+  URL.revokeObjectURL(url);
+}
+function addEntry(){
+  const capName=document.getElementById("capitulo").value.trim();
+  const tipo=document.getElementById("tipo").value.trim() || "general";
+  const categoria=document.getElementById("categoria").value.trim() || "General";
+  const prioridad=document.getElementById("prioridad").value;
+  const expresion=document.getElementById("expresion").value.trim();
+  const traduccion=document.getElementById("traduccion").value.trim();
+  const ejemplo=document.getElementById("ejemplo").value.trim();
+  const parte=document.getElementById("parte").value.trim();
+  const nivel=document.getElementById("nivel").value.trim() || "B2";
+  const notas=document.getElementById("notas").value.trim();
+  if(!capName || !expresion){alert("Rellena al menos Capítulo y Expresión.");return}
+  const data=normalizeBook(getData());
+  let cap=data.capitulos.find(c=>c.nombre.toLowerCase()===capName.toLowerCase());
+  if(!cap){
+    cap={id:slugify(capName),nombre:capName,tipo,categoria,prioridad,descripcion:"",entradas:[]};
+    data.capitulos.push(cap);
+  }
+  cap.entradas.push({
+    id:slugify(capName+"-"+expresion+"-"+Date.now()), expresion, traduccion, ejemplo,
+    parte_examen: parte?parte.split(",").map(x=>x.trim()).filter(Boolean):[],
+    nivel, prioridad, dominado:false, veces_vista:0, notas
+  });
+  saveData(data);
+  ["expresion","traduccion","ejemplo","notas"].forEach(id=>document.getElementById(id).value="");
+  render();
+}
+function toggleDone(ci,ei){const data=normalizeBook(getData());data.capitulos[ci].entradas[ei].dominado=!data.capitulos[ci].entradas[ei].dominado;saveData(data);render()}
+function increaseSeen(ci,ei){const data=normalizeBook(getData());data.capitulos[ci].entradas[ei].veces_vista++;saveData(data);render()}
+function deleteEntry(ci,ei){if(!confirm("¿Borrar esta entrada?"))return;const data=normalizeBook(getData());data.capitulos[ci].entradas.splice(ei,1);saveData(data);render()}
+function resetData(){if(!confirm("¿Restaurar la base inicial? Se perderán cambios locales no exportados."))return;localStorage.removeItem(KEY);render()}
+function startPractice(){document.getElementById("practiceBox").classList.remove("hidden");practiceList=allEntries(normalizeBook(getData())).filter(x=>!x.e.dominado);if(!practiceList.length)practiceList=allEntries(normalizeBook(getData()));nextPractice()}
+function nextPractice(){
+  if(!practiceList.length) startPractice();
+  currentPractice=practiceList[Math.floor(Math.random()*practiceList.length)];
+  const data=normalizeBook(getData());
+  data.capitulos[currentPractice.ci].entradas[currentPractice.ei].veces_vista++;
+  saveData(data);
+  document.getElementById("practiceExpression").textContent=currentPractice.e.expresion;
+  document.getElementById("practiceChapter").textContent=currentPractice.cap.nombre+" · "+currentPractice.cap.categoria;
+  const ans=document.getElementById("practiceAnswer");
+  ans.classList.add("hidden");
+  ans.innerHTML=`<strong>Traducción:</strong> ${currentPractice.e.traduccion}<br><strong>Ejemplo:</strong> ${currentPractice.e.ejemplo}<br>${currentPractice.e.notas?`<strong>Nota:</strong> ${currentPractice.e.notas}`:""}`;
+  renderStats(normalizeBook(getData()));
+}
+function showPracticeAnswer(){document.getElementById("practiceAnswer").classList.remove("hidden")}
+function markPracticeDone(){if(!currentPractice)return;const data=normalizeBook(getData());data.capitulos[currentPractice.ci].entradas[currentPractice.ei].dominado=true;saveData(data);render();startPractice()}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+{
+  "schema_version": "1.0",
+  "titulo": "Libro Negro del B2 Cambridge",
+  "descripcion": "Base viva para preparar B2 First: collocations, phrasal verbs, open cloze, transformations, word formation, speaking y writing.",
+  "ultima_actualizacion": "2026-06-04",
+  "metadatos": {
+    "examen": "Cambridge B2 First",
+    "fecha_examen": "2026-07-04",
+    "usuario": "David",
+    "objetivo": "Aprobar B2 First"
+  },
+  "capitulos": [
+    {
+      "id": "make",
+      "nombre": "MAKE",
+      "tipo": "collocation",
+      "categoria": "Use of English Part 1",
+      "prioridad": "alta",
+      "descripcion": "Collocations frecuentes con MAKE.",
+      "entradas": [
+        {
+          "id": "make-a-decision",
+          "expresion": "make a decision",
+          "traduccion": "tomar una decisión",
+          "ejemplo": "She finally made a decision about the job.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "No se dice do a decision."
+        },
+        {
+          "id": "make-a-mistake",
+          "expresion": "make a mistake",
+          "traduccion": "cometer un error",
+          "ejemplo": "I made a terrible mistake during the exam.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "make-progress",
+          "expresion": "make progress",
+          "traduccion": "progresar",
+          "ejemplo": "You are making progress with your English.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Ojo: make progress, pero make a big difference."
+        },
+        {
+          "id": "make-an-effort",
+          "expresion": "make an effort",
+          "traduccion": "hacer un esfuerzo",
+          "ejemplo": "You need to make an effort if you want to improve.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "make-a-difference",
+          "expresion": "make a difference",
+          "traduccion": "marcar una diferencia",
+          "ejemplo": "The new system has made a big difference.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "make-friends",
+          "expresion": "make friends",
+          "traduccion": "hacer amigos",
+          "ejemplo": "It can be difficult to make friends in a new city.",
+          "parte_examen": [
+            "Reading & Use of English Part 1",
+            "Speaking"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "make-money",
+          "expresion": "make money",
+          "traduccion": "ganar dinero",
+          "ejemplo": "He wants to make money during the summer.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "make-sure",
+          "expresion": "make sure",
+          "traduccion": "asegurarse",
+          "ejemplo": "Make sure you lock the door.",
+          "parte_examen": [
+            "Reading & Use of English Part 1",
+            "Writing"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        }
+      ]
+    },
+    {
+      "id": "take",
+      "nombre": "TAKE",
+      "tipo": "collocation",
+      "categoria": "Use of English Part 1",
+      "prioridad": "alta",
+      "descripcion": "Collocations frecuentes con TAKE.",
+      "entradas": [
+        {
+          "id": "take-part-in",
+          "expresion": "take part in",
+          "traduccion": "participar en",
+          "ejemplo": "She decided to take part in the competition.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Suele ir con in."
+        },
+        {
+          "id": "take-place",
+          "expresion": "take place",
+          "traduccion": "tener lugar",
+          "ejemplo": "The meeting will take place tomorrow.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "take-advantage-of",
+          "expresion": "take advantage of",
+          "traduccion": "aprovechar",
+          "ejemplo": "You should take advantage of this opportunity.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Suele ir con of."
+        },
+        {
+          "id": "take-responsibility-for",
+          "expresion": "take responsibility for",
+          "traduccion": "responsabilizarse de",
+          "ejemplo": "Nobody wanted to take responsibility for the problem.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Suele ir con for."
+        },
+        {
+          "id": "take-care-of",
+          "expresion": "take care of",
+          "traduccion": "cuidar de",
+          "ejemplo": "She takes care of her younger brother.",
+          "parte_examen": [
+            "Reading & Use of English Part 1",
+            "Speaking"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Suele ir con of."
+        },
+        {
+          "id": "take-notes",
+          "expresion": "take notes",
+          "traduccion": "tomar apuntes",
+          "ejemplo": "Students should take notes during the lecture.",
+          "parte_examen": [
+            "Reading & Use of English Part 1",
+            "Listening"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "take-a-risk",
+          "expresion": "take a risk",
+          "traduccion": "asumir un riesgo",
+          "ejemplo": "Starting a business means taking a risk.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "nombre": "DO",
+      "tipo": "collocation",
+      "categoria": "Use of English Part 1",
+      "prioridad": "alta",
+      "descripcion": "Collocations frecuentes con DO.",
+      "entradas": [
+        {
+          "id": "do-research",
+          "expresion": "do research",
+          "traduccion": "investigar / hacer investigación",
+          "ejemplo": "Scientists are doing research into climate change.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "do-homework",
+          "expresion": "do homework",
+          "traduccion": "hacer deberes",
+          "ejemplo": "I need to do my homework before dinner.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B1/B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "do-business",
+          "expresion": "do business",
+          "traduccion": "hacer negocios",
+          "ejemplo": "The company does business with several countries.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "do-your-best",
+          "expresion": "do your best",
+          "traduccion": "hacerlo lo mejor posible",
+          "ejemplo": "Just do your best in the exam.",
+          "parte_examen": [
+            "Speaking",
+            "Writing",
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        }
+      ]
+    },
+    {
+      "id": "have",
+      "nombre": "HAVE",
+      "tipo": "collocation",
+      "categoria": "Use of English Part 1",
+      "prioridad": "alta",
+      "descripcion": "Collocations frecuentes con HAVE.",
+      "entradas": [
+        {
+          "id": "have-an-effect-on",
+          "expresion": "have an effect on",
+          "traduccion": "tener un efecto en",
+          "ejemplo": "A lack of sleep can have an effect on concentration.",
+          "parte_examen": [
+            "Reading & Use of English Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Una de las que ya fallaste: se dice effect, no consequence."
+        },
+        {
+          "id": "have-difficulty-in",
+          "expresion": "have difficulty in/with",
+          "traduccion": "tener dificultad en/con",
+          "ejemplo": "Many students have difficulty with phrasal verbs.",
+          "parte_examen": [
+            "Reading & Use of English Part 1",
+            "Writing"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "have-a-chance",
+          "expresion": "have a chance",
+          "traduccion": "tener una oportunidad",
+          "ejemplo": "You have a good chance of passing the exam.",
+          "parte_examen": [
+            "Speaking",
+            "Writing"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "have-access-to",
+          "expresion": "have access to",
+          "traduccion": "tener acceso a",
+          "ejemplo": "Students have access to online resources.",
+          "parte_examen": [
+            "Reading & Use of English Part 1",
+            "Writing"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Suele ir con to."
+        }
+      ]
+    },
+    {
+      "id": "open-cloze-prepositions",
+      "nombre": "Open Cloze: preposiciones clave",
+      "tipo": "open_cloze",
+      "categoria": "Use of English Part 2",
+      "prioridad": "alta",
+      "descripcion": "Preposiciones y expresiones típicas para completar huecos sin opciones.",
+      "entradas": [
+        {
+          "id": "thanks-to",
+          "expresion": "thanks to",
+          "traduccion": "gracias a",
+          "ejemplo": "Travelling has become easier thanks to cheaper flights.",
+          "parte_examen": [
+            "Reading & Use of English Part 2"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "learn-about",
+          "expresion": "learn about",
+          "traduccion": "aprender sobre",
+          "ejemplo": "Travelling helps people learn about other cultures.",
+          "parte_examen": [
+            "Reading & Use of English Part 2"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Una de las que fallaste."
+        },
+        {
+          "id": "far-from",
+          "expresion": "far from",
+          "traduccion": "lejos de",
+          "ejemplo": "He was far from home.",
+          "parte_examen": [
+            "Reading & Use of English Part 2"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Una de las que fallaste."
+        },
+        {
+          "id": "more-than",
+          "expresion": "more ... than",
+          "traduccion": "más ... que",
+          "ejemplo": "The experience was more valuable than money.",
+          "parte_examen": [
+            "Reading & Use of English Part 2"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Comparativo muy frecuente."
+        },
+        {
+          "id": "last-for-a-lifetime",
+          "expresion": "last for a lifetime",
+          "traduccion": "durar toda la vida",
+          "ejemplo": "Some memories last for a lifetime.",
+          "parte_examen": [
+            "Reading & Use of English Part 2"
+          ],
+          "nivel": "B2",
+          "prioridad": "media",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Una de las que fallaste."
+        }
+      ]
+    },
+    {
+      "id": "speaking-useful-phrases",
+      "nombre": "Speaking: frases útiles",
+      "tipo": "speaking",
+      "categoria": "Speaking",
+      "prioridad": "alta",
+      "descripcion": "Frases para sonar más B2 en Speaking.",
+      "entradas": [
+        {
+          "id": "personally-i-think",
+          "expresion": "Personally, I think...",
+          "traduccion": "Personalmente, creo que...",
+          "ejemplo": "Personally, I think technology makes our lives easier.",
+          "parte_examen": [
+            "Speaking Part 1",
+            "Speaking Part 4"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Útil para dar opinión."
+        },
+        {
+          "id": "from-my-point-of-view",
+          "expresion": "From my point of view...",
+          "traduccion": "Desde mi punto de vista...",
+          "ejemplo": "From my point of view, learning languages is essential.",
+          "parte_examen": [
+            "Speaking Part 4",
+            "Writing"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "both-pictures-show",
+          "expresion": "Both pictures show...",
+          "traduccion": "Ambas imágenes muestran...",
+          "ejemplo": "Both pictures show people doing outdoor activities.",
+          "parte_examen": [
+            "Speaking Part 2"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Inicio básico para comparar fotos."
+        },
+        {
+          "id": "whereas",
+          "expresion": "whereas",
+          "traduccion": "mientras que",
+          "ejemplo": "In the first picture, the people are indoors, whereas in the second one they are outside.",
+          "parte_examen": [
+            "Speaking Part 2",
+            "Writing"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Conector muy útil."
+        }
+      ]
+    },
+    {
+      "id": "writing-connectors",
+      "nombre": "Writing: conectores base",
+      "tipo": "writing",
+      "categoria": "Writing",
+      "prioridad": "alta",
+      "descripcion": "Conectores seguros para essay, email, article y review.",
+      "entradas": [
+        {
+          "id": "nowadays",
+          "expresion": "Nowadays, ...",
+          "traduccion": "Hoy en día, ...",
+          "ejemplo": "Nowadays, many people prefer studying online.",
+          "parte_examen": [
+            "Writing Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Buen inicio para essay."
+        },
+        {
+          "id": "on-the-one-hand",
+          "expresion": "On the one hand, ...",
+          "traduccion": "Por un lado, ...",
+          "ejemplo": "On the one hand, technology saves time.",
+          "parte_examen": [
+            "Writing Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "on-the-other-hand",
+          "expresion": "On the other hand, ...",
+          "traduccion": "Por otro lado, ...",
+          "ejemplo": "On the other hand, it can be distracting.",
+          "parte_examen": [
+            "Writing Part 1"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": ""
+        },
+        {
+          "id": "to-sum-up",
+          "expresion": "To sum up, ...",
+          "traduccion": "En resumen, ...",
+          "ejemplo": "To sum up, I believe online learning has more advantages than disadvantages.",
+          "parte_examen": [
+            "Writing Part 1",
+            "Speaking Part 4"
+          ],
+          "nivel": "B2",
+          "prioridad": "alta",
+          "dominado": false,
+          "veces_vista": 0,
+          "notas": "Muy útil para cerrar."
+        }
+      ]
+    }
+  ]
+}
